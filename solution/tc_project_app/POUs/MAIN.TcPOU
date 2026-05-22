@@ -39,10 +39,6 @@ VAR
     bReadPosition: BOOL := TRUE;
     tReadPosition: TIME := T#5S; //Interval time
     fPositionDifferenceLimit: LREAL := 0.001; //The acceptable difference between the sampled position and position at shutdown
-
-    //Motion Safety
-    fbMotionSafety: FB_MotionSafety;
-    stMCCSafetyFunctions: ST_MCCSafetyFunctions;
 END_VAR
 VAR PERSISTENT
     bRestoreOnStartup: BOOL; //Determines whether the axis positions should be restored automatically during system startup
@@ -50,10 +46,10 @@ END_VAR
 
 ]]></Declaration>
     <Implementation>
-      <ST><![CDATA[POSITION_RECOVERY();
-PROG();
-AXES();
-SAFETY();
+      <ST><![CDATA[//POSITION_RECOVERY();
+//PROG();
+//AXES();
+Motion_Safety();
 ]]></ST>
     </Implementation>
     <Folder Name="POSITION_RECOVERY" Id="{3561f6ef-e145-4ed3-9839-f17334bd2d97}" />
@@ -353,24 +349,6 @@ IF bRestoreExecute AND NOT bPositionRestoreDone THEN
             //Do nothing
     END_CASE
 END_IF
-]]></ST>
-      </Implementation>
-    </Action>
-    <Action Name="SAFETY" Id="{8e22ca14-5d6c-08d6-2145-dd69cdd85f95}">
-      <Implementation>
-        <ST><![CDATA[// -----------------------------------------------------------------------------
-// Calls FB_MotionSafety to read the raw PNOZ EtherCAT input data, format it into
-// fbMotionSafety.stECATIn, and link each safety function into stMCCSafetyFunctions.
-//
-// Safety function byte mapping is defined in E_MCCSafetyFunction.
-// -----------------------------------------------------------------------------
-
-fbMotionSafety(bEnableSafety := TRUE, stMCCSafetyFunctions := stMCCSafetyFunctions);
-
-// LOGIC SPECIFIC TO THIS CABINET, Placeholder, WIP
-// MCC-specific safety rules/effects should be added below.
-
-fbMotionSafety.mWriteECATOutput();
 ]]></ST>
       </Implementation>
     </Action>
