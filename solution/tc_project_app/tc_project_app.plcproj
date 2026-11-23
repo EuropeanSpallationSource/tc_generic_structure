@@ -216,6 +216,9 @@
     <Compile Include="tc_mca_std_lib\DUTs\Safety\PNOZ\ST_8Bit.TcDUT">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="tc_mca_std_lib\DUTs\Safety\PNOZ\ST_ContactorGroup.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="tc_mca_std_lib\DUTs\Safety\PNOZ\ST_DiagnosticElementIn.TcDUT">
       <SubType>Code</SubType>
     </Compile>

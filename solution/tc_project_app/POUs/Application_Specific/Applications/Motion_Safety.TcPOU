@@ -5,10 +5,10 @@
 VAR
     fbMotionSafety: FB_MotionSafety;
     stSafety: ST_Safety;
-    bMCC_OK: BOOL;
+    bMCC_OK: BOOL; //Watchdog between IPC and PNOZ (safety controller)
     bMotionEnableAllowed: BOOL;
     bMCCWatchdogFault: BOOL;
-    bInit: BOOL;
+    bInit: BOOL := TRUE;
 
 
     //Add specific motion safety application below
@@ -50,7 +50,7 @@ fbMotionSafety.mWriteOutputs(stSafetyOut := stSafety.stOut);
     RETURN;
 END_IF
 
-(*Fill in specific diagnostic elements, specific for each instrument.
+(*Fill in specific diagnostic elements and corresponding alarm message, specific for each instrument.
 stSafety.stOut.astDiagnosticElement[E_DiagnosticElements.eEStop].sName := 'SFunc01 EStop';
 stSafety.stOut.astDiagnosticElement[E_DiagnosticElements.eOPStop].sName := 'SFunc02 OpStop';
 stSafety.stOut.astDiagnosticElement[E_DiagnosticElements.eOPEnable].sName := 'SFunc03 OpEnable';
@@ -63,7 +63,11 @@ stSafety.stOut.astDiagnosticElement[E_DiagnosticElements.eIN6PStop].sName := 'IN
 stSafety.stOut.astDiagnosticElement[E_DiagnosticElements.eIN7Degraded].sName := 'IN7 Degraded';
 
 stSafety.stOut.astDiagnosticElement[E_DiagnosticElements.eEnTimerPendant].sName := 'EnTimer Pendant';
+
+stSafety.stOut.astDiagnosticElement[E_DiagnosticElements.eOPEnable].sAlarmMsg := 'OP-Stop active';
+stSafety.stOut.astDiagnosticElement[E_DiagnosticElements.eEnTimerPendant].sAlarmMsg := 'OP-Stop timeout';
 *)
+
 bInit := FALSE;
 ]]></ST>
       </Implementation>
