@@ -46,6 +46,11 @@
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>
+              <v n="TextID">"903"</v>
+              <v n="TextDefault">"Airpad"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
               <v n="TextID">"414"</v>
               <v n="TextDefault">"Allowed pressure out of range time(s)"</v>
               <l n="LanguageTexts" t="ArrayList" />
@@ -61,6 +66,56 @@
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>
+              <v n="TextID">"1828"</v>
+              <v n="TextDefault">"bAirpadConnected"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"1486"</v>
+              <v n="TextDefault">"bAirpadFeedbackConnected"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"1993"</v>
+              <v n="TextDefault">"bAirpadManualControl"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"416"</v>
+              <v n="TextDefault">"bAirpadManualPressureOn"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"2086"</v>
+              <v n="TextDefault">"bAirpadPressureError"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"1507"</v>
+              <v n="TextDefault">"bAirpadPressurized"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"2"</v>
+              <v n="TextDefault">"bAirpadReady"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"305"</v>
+              <v n="TextDefault">"bAirpadTimeoutError"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"843"</v>
+              <v n="TextDefault">"bAxisReadyToMove"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"307"</v>
+              <v n="TextDefault">"bBrakeReleased"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
               <v n="TextID">"945"</v>
               <v n="TextDefault">"bBusy"</v>
               <l n="LanguageTexts" t="ArrayList" />
@@ -71,8 +126,43 @@
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>
+              <v n="TextID">"1950"</v>
+              <v n="TextDefault">"bCmdHandlerBufferingCommand"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"1275"</v>
+              <v n="TextDefault">"bCmdHandlerMovePermit"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"1248"</v>
+              <v n="TextDefault">"bCmdHandlerTimeoutError"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
               <v n="TextID">"225"</v>
               <v n="TextDefault">"bCommandAborted"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"1071"</v>
+              <v n="TextDefault">"bCommandHandlerBufferingCommand"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"659"</v>
+              <v n="TextDefault">"bCommandHandlerMovePermit"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"60"</v>
+              <v n="TextDefault">"bCommandHandlerReleasedCommand"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"707"</v>
+              <v n="TextDefault">"bCommandHandlerTimeoutError"</v>
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>
@@ -98,6 +188,31 @@
             <o>
               <v n="TextID">"999"</v>
               <v n="TextDefault">"bExtended"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"549"</v>
+              <v n="TextDefault">"bExternalBrakeConnected"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"2275"</v>
+              <v n="TextDefault">"bExternalBrakeFailure"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"180"</v>
+              <v n="TextDefault">"bExternalBrakeFeedbackConnected"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"151"</v>
+              <v n="TextDefault">"bExternalBrakeReady"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"139"</v>
+              <v n="TextDefault">"bExternalBrakeTimeoutError"</v>
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>
@@ -166,6 +281,11 @@
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>
+              <v n="TextID">"885"</v>
+              <v n="TextDefault">"bSoEDriveDeviceError"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
               <v n="TextID">"933"</v>
               <v n="TextDefault">"bValveOn"</v>
               <l n="LanguageTexts" t="ArrayList" />
@@ -173,6 +293,11 @@
             <o>
               <v n="TextID">"786"</v>
               <v n="TextDefault">"Bwd Enable"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"1623"</v>
+              <v n="TextDefault">"Command Handler"</v>
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>
@@ -306,6 +431,11 @@
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>
+              <v n="TextID">"1115"</v>
+              <v n="TextDefault">"External Brake"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
               <v n="TextID">"937"</v>
               <v n="TextDefault">"E_PneumaticErrors"</v>
               <l n="LanguageTexts" t="ArrayList" />
@@ -338,6 +468,16 @@
             <o>
               <v n="TextID">"613"</v>
               <v n="TextDefault">"fHomePosition"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"762"</v>
+              <v n="TextDefault">"fMaxSoftLimit"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"1235"</v>
+              <v n="TextDefault">"fMinSoftLimit"</v>
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>
@@ -378,6 +518,16 @@
             <o>
               <v n="TextID">"1221"</v>
               <v n="TextDefault">"fWriteCoEParam"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"901"</v>
+              <v n="TextDefault">"fWriteSoftLimitMax"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"697"</v>
+              <v n="TextDefault">"fWriteSoftLimitMin"</v>
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>
@@ -466,6 +616,16 @@
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>
+              <v n="TextID">"187"</v>
+              <v n="TextDefault">"nSoEDiagID"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"59"</v>
+              <v n="TextDefault">"nSoEErrorID"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
               <v n="TextID">"992"</v>
               <v n="TextDefault">"nTimeToExtend(s)"</v>
               <l n="LanguageTexts" t="ArrayList" />
@@ -518,6 +678,41 @@
             <o>
               <v n="TextID">"1033"</v>
               <v n="TextDefault">"SWLimitSwitches"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"840"</v>
+              <v n="TextDefault">"tAirpadDepressurizeTimeout"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"1492"</v>
+              <v n="TextDefault">"tAirpadOnDelayTime"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"1000"</v>
+              <v n="TextDefault">"tAirpadPressurizeTimeout"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"622"</v>
+              <v n="TextDefault">"tBrakeCloseAheadTime"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"2273"</v>
+              <v n="TextDefault">"tBrakeOpenDelayTime"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"1428"</v>
+              <v n="TextDefault">"tBrakeOpeningTimeoutWhenFeedback"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"274"</v>
+              <v n="TextDefault">"tCommandHandlerTimeout"</v>
               <l n="LanguageTexts" t="ArrayList" />
             </o>
           </l>
