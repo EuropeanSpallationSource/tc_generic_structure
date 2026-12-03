@@ -18,15 +18,20 @@ VAR_GLOBAL CONSTANT
     fLOW_LIMIT_AIR_PRESSURE2: REAL := 1; //User defined value in bar for low limit air pressure value for pneumatic axes group 2
     fHIGH_LIMIT_AIR_PRESSURE2: REAL := 6; //User defined value in bar for high limit air pressure value for pneumatic axes group 2
 
-    //Safety variables
+    //Configurable parameter, adjust to system
+    nNUM_OF_SAFETY_ZONE_LEDS: UINT := 0;
 
     //Configurable parameters, adjust to hardware
-    nNUM_OF_SAFE_INPUTS: USINT := 10;
-    nNUM_OF_SAFE_FUNCTIONS: USINT := 12;
-    nNUM_OF_SAFE_OUTPUTS: USINT := 10;
+    nNUM_OF_SAFE_INPUTS: USINT := 5;
+    nNUM_OF_SAFE_FUNCTIONS: USINT := 5;
+    nNUM_OF_SAFE_OUTPUTS: USINT := 1;
+
+    nOFFSET_SAFE_INPUTS: USINT := 11;
+    nOFFSET_SAFE_OUTPUTS: USINT := 22;
+
     nNUM_OF_TECHNOSOFT: USINT := 0; //Number of Technosoft axises
     nNUM_OF_EXPANSION_LEFT: USINT := 0;
-    nNUM_OF_EXPANSION_RIGHT: USINT := 2;
+    nNUM_OF_EXPANSION_RIGHT: USINT := 0;
 
     nNUM_OF_SAFETY_OUTPUT_GROUPS: USINT := 4; //Number of safety output groups, according to EPLAN (see Safety Output Zones)
 
