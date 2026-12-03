@@ -214,7 +214,7 @@
 			</SubItem>
 		</DataType>
 		<DataType>
-			<Name GUID="{3E3C643C-5E5C-AA79-0388-4C09DF42AA9C}" AutoDeleteType="true">ST_PNOZEtherCATIn</Name>
+			<Name GUID="{726E83BE-1D0D-7D8D-BE64-4D97CF97AC15}" AutoDeleteType="true">ST_PNOZEtherCATIn</Name>
 			<Comment><![CDATA[Raw PNOZ -> PLC TxPDO data.]]></Comment>
 			<BitSize>256</BitSize>
 			<SubItem>
@@ -243,15 +243,26 @@
 				<BitOffs>32</BitOffs>
 			</SubItem>
 			<SubItem>
+				<Name>anContactorGroups</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000001}">BYTE</Type>
+				<ArrayInfo>
+					<LBound>1</LBound>
+					<Elements>2</Elements>
+				</ArrayInfo>
+				<Comment><![CDATA[Input bytes 08..09: contactor group states]]></Comment>
+				<BitSize>16</BitSize>
+				<BitOffs>64</BitOffs>
+			</SubItem>
+			<SubItem>
 				<Name>anSafeInputGroups</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000001}">BYTE</Type>
 				<ArrayInfo>
 					<LBound>1</LBound>
-					<Elements>8</Elements>
+					<Elements>6</Elements>
 				</ArrayInfo>
-				<Comment><![CDATA[Input bytes 08..15: safe input group states.]]></Comment>
-				<BitSize>64</BitSize>
-				<BitOffs>64</BitOffs>
+				<Comment><![CDATA[Input bytes 10..15: safe input group states.]]></Comment>
+				<BitSize>48</BitSize>
+				<BitOffs>80</BitOffs>
 			</SubItem>
 			<SubItem>
 				<Name>nLEDState</Name>
@@ -287,135 +298,14 @@
 			</SubItem>
 		</DataType>
 		<DataType>
-			<Name GUID="{300D84C5-2AA0-A822-500E-957F2B5AE20E}" AutoDeleteType="true">ST_TechnosoftMotionError</Name>
-			<BitSize>16</BitSize>
-			<SubItem>
-				<Name>bEtherCATCommunicationError</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<Comment><![CDATA[EtherCAT communication error, bit 0]]></Comment>
-				<BitSize>1</BitSize>
-				<BitOffs>0</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>bShortCircuit</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<Comment><![CDATA[Short circuit, bit 1]]></Comment>
-				<BitSize>1</BitSize>
-				<BitOffs>1</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>bInvalidSetupData</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<Comment><![CDATA[Invalid setup data, bit2]]></Comment>
-				<BitSize>1</BitSize>
-				<BitOffs>2</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>bControlError</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<Comment><![CDATA[Position or speed error, bit3]]></Comment>
-				<BitSize>1</BitSize>
-				<BitOffs>3</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>bCommunicationError</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<Comment><![CDATA[Communication error, bit 4]]></Comment>
-				<BitSize>1</BitSize>
-				<BitOffs>4</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>bFeedbackError</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<Comment><![CDATA[Feedback error, bit 5]]></Comment>
-				<BitSize>1</BitSize>
-				<BitOffs>5</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>bPositiveLimitSwitchActive</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<Comment><![CDATA[Positive limit active, bit 6]]></Comment>
-				<BitSize>1</BitSize>
-				<BitOffs>6</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>bNegativeLimitSwitchActive</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<Comment><![CDATA[Negative limit active, bit 7]]></Comment>
-				<BitSize>1</BitSize>
-				<BitOffs>7</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>bOverCurrent</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<Comment><![CDATA[Over current, bit 8]]></Comment>
-				<BitSize>1</BitSize>
-				<BitOffs>8</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>bI2TProtection</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<Comment><![CDATA[I2T protection active, bit 9]]></Comment>
-				<BitSize>1</BitSize>
-				<BitOffs>9</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>bMotorOverTemperature</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<Comment><![CDATA[Motor over temperature, bit 10]]></Comment>
-				<BitSize>1</BitSize>
-				<BitOffs>10</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>bDriveOverTemperature</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<Comment><![CDATA[Drive over temperature, bit 11]]></Comment>
-				<BitSize>1</BitSize>
-				<BitOffs>11</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>bOverVoltage</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<Comment><![CDATA[Over voltage, bit 12]]></Comment>
-				<BitSize>1</BitSize>
-				<BitOffs>12</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>bUnderVoltage</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<Comment><![CDATA[Under voltage, bit 13]]></Comment>
-				<BitSize>1</BitSize>
-				<BitOffs>13</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>bCommandError</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<Comment><![CDATA[Command error, bit 14]]></Comment>
-				<BitSize>1</BitSize>
-				<BitOffs>14</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>bSTOActive</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<Comment><![CDATA[Enabled or STO disabled, bit 15]]></Comment>
-				<BitSize>1</BitSize>
-				<BitOffs>15</BitOffs>
-			</SubItem>
-		</DataType>
-		<DataType>
-			<Name GUID="{09559DC1-BFAC-DD31-ACA8-F0249E974087}" IecBaseType="true" AutoDeleteType="true">ARRAY [1..0] OF ST_TechnosoftMotionError</Name>
-			<Comment><![CDATA[Motion error registers from the Technosoft drives]]></Comment>
-			<BitSize>0</BitSize>
-			<BaseType GUID="{300D84C5-2AA0-A822-500E-957F2B5AE20E}">ST_TechnosoftMotionError</BaseType>
+			<Name GUID="{755E5A76-F569-BAC1-E1E5-80B674E0D8C0}" IecBaseType="true" AutoDeleteType="true">ARRAY [1..1] OF BOOL</Name>
+			<BitSize>8</BitSize>
+			<BaseType GUID="{18071995-0000-0000-0000-000000000030}">BOOL</BaseType>
 			<ArrayInfo>
 				<LBound>1</LBound>
-				<Elements>0</Elements>
+				<Elements>1</Elements>
 			</ArrayInfo>
 		</DataType>
-		<DataType>
-			<Name GUID="{257B7EB7-615A-A595-EC05-2FD5754D0DA3}" AutoDeleteType="true">ST_PNOZEtherCATOut</Name>
-			<Comment><![CDATA[Raw PLC -> PNOZ RxPDO layout.]]></Comment>
-			<BitSize>128</BitSize>
 		<DataType>
 			<Name GUID="{5313D48F-3985-7EED-1054-B70504D0AEF0}" AutoDeleteType="true">ST_PNOZEtherCATOut</Name>
 			<Comment><![CDATA[Raw PLC -> PNOZ RxPDO layout.]]></Comment>
@@ -478,10 +368,9 @@
 				<BitOffs>144</BitOffs>
 			</SubItem>
 		</DataType>
-		</DataType>
 	</DataTypes>
 	<Project GUID="{FB261665-FD20-4BF2-97F8-2854C82B752D}" Name="tc_project_app" PrjFilePath="..\..\tc_project_app\tc_project_app.plcproj" TmcFilePath="..\..\tc_project_app\tc_project_app.tmc" ReloadTmc="true" AmsPort="852" FileArchiveSettings="#x000e" ClearInvalidPersist="true" SymbolicMapping="true">
-		<Instance Id="#x08502040" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="tc_project_app\tc_project_app.tmc" TmcHash="{E4AD3324-495D-2C21-F11D-7FC303D9DE76}">
+		<Instance Id="#x08502040" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="tc_project_app\tc_project_app.tmc" TmcHash="{DDDCE5F1-DB69-F4D2-1C04-6839B95F3931}">
 			<Name>tc_project_app Instance</Name>
 			<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 			<Vars VarGrpType="1">
@@ -514,7 +403,7 @@
 				<Var>
 					<Name>Motion_Safety.fbMotionSafety.stPNOZEtherCATIn</Name>
 					<Comment><![CDATA[Raw EtherCAT input of TxPDO]]></Comment>
-					<Type GUID="{3E3C643C-5E5C-AA79-0388-4C09DF42AA9C}">ST_PNOZEtherCATIn</Type>
+					<Type GUID="{726E83BE-1D0D-7D8D-BE64-4D97CF97AC15}">ST_PNOZEtherCATIn</Type>
 				</Var>
 				<Var>
 					<Name>Motion_Safety.fbMotionSafety.bWcState</Name>
@@ -524,11 +413,6 @@
 					<Name>Motion_Safety.fbMotionSafety.nEtherCATState</Name>
 					<Comment><![CDATA[State of EtherCAT slave]]></Comment>
 					<Type>UINT</Type>
-				</Var>
-				<Var>
-					<Name>Motion_Safety.fbMotionSafety.astTechnosoftMotionError</Name>
-					<Comment><![CDATA[Motion error registers from the Technosoft drives]]></Comment>
-					<Type GUID="{09559DC1-BFAC-DD31-ACA8-F0249E974087}">ARRAY [1..0] OF ST_TechnosoftMotionError</Type>
 				</Var>
 			</Vars>
 			<Vars VarGrpType="2" AreaNo="1">
@@ -550,6 +434,12 @@
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
+					<Name>Motion_Safety.abSafetyZoneLED</Name>
+					<Comment><![CDATA[  {attribute 'TcLinkTo' := '[1] := <LED 1 output path>;
+                            [2] := <LED 2 output path>'}]]></Comment>
+					<Type GUID="{755E5A76-F569-BAC1-E1E5-80B674E0D8C0}">ARRAY [1..1] OF BOOL</Type>
+				</Var>
+				<Var>
 					<Name>Motion_Safety.fbMotionSafety.stPNOZEtherCATOut</Name>
 					<Comment><![CDATA[Raw EtherCAT output of RxPDO]]></Comment>
 					<Type GUID="{5313D48F-3985-7EED-1054-B70504D0AEF0}">ST_PNOZEtherCATOut</Type>
@@ -557,20 +447,6 @@
 				<Var>
 					<Name>Motion_Safety.fbMotionSafety.bSafetyAcknowledgeLED</Name>
 					<Comment><![CDATA[Cabinet status indicator]]></Comment>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>GVL.astAxes[1].stControl.bPressurizeAirpad</Name>
-					<Comment><![CDATA[Output from method controlling airpad]]></Comment>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>Motion_Safety.fbMotionSafety.stPNOZEtherCATOut</Name>
-					<Comment><![CDATA[Raw EtherCAT output]]></Comment>
-					<Type GUID="{257B7EB7-615A-A595-EC05-2FD5754D0DA3}">ST_PNOZEtherCATOut</Type>
-				</Var>
-				<Var>
-					<Name>Motion_Safety.fbMotionSafety.bSafetyAcknowledgeLED</Name>
 					<Type>BOOL</Type>
 				</Var>
 			</Vars>
