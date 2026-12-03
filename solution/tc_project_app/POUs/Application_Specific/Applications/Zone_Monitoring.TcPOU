@@ -8,10 +8,10 @@ END_VAR
 ]]></Declaration>
     <Implementation>
       <ST><![CDATA[fbZoneMonitoring(
-    iSafetyProvider := Motion_Safety.fbMotionSafety,
+    iSafetyController := Motion_Safety.fbMotionSafety,
     stSafety := Motion_Safety.stSafety,
-    aErrorID =>,
-    aErrorMsg =>,
+    anErrorID =>,
+    asErrorMsg =>,
     nAlarmGrpBitNumber =>);
 ]]></ST>
     </Implementation>
