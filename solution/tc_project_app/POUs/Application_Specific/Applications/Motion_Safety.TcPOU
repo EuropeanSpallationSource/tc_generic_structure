@@ -5,41 +5,56 @@
 VAR
     fbMotionSafety: FB_MotionSafety;
     stSafety: ST_Safety;
-    bMCC_OK: BOOL; //Watchdog between IPC and PNOZ (safety controller)
+    bWDOG_IPC_PNOZ_OK: BOOL; //Watchdog between IPC and PNOZ (safety controller)
     bMotionEnableAllowed: BOOL;
     bMCCWatchdogFault: BOOL;
     bInit: BOOL := TRUE;
 
+    //A safe output group is related to specific contactors QA60X..QA60X+N controlling (MX..MX+N/PX..PX+N), according to EPLAN (see Safety Output Zones)
+    //Configurable, map contactor groups to specific axis index
+    astSafetyOutputGroups: ARRAY[1..GVL_APP.nNUM_OF_SAFETY_OUTPUT_GROUPS] OF ST_SafetyOutputGroups := [
+    (*SO1*) (nMotorAxisCount := 5, nPneumaticAxisCount := 0, anMotorAxisID := [3, 4, 5, 6, 8]), //Safe output group 1, controls contactors QA601/602 (M3..M6, M8)
+    (*SO2*) (nMotorAxisCount := 6, nPneumaticAxisCount := 0, anMotorAxisID := [7, 10, 11, 12, 13, 14]), //Safe output group 2, controls contactor QA603/604 (M7, M10..M14)
+    (*SO3*) (nMotorAxisCount := 1, nPneumaticAxisCount := 0, anMotorAxisID := [9]), //Safe output group 3, controls contactors QA605/606 (M9)
+    (*SO4*) (nMotorAxisCount := 0, nPneumaticAxisCount := 0)
+    ];
+
+//  {attribute 'TcLinkTo' := '[1] := <LED 1 output path>;
+//                            [2] := <LED 2 output path>'}
+    abSafetyZoneLED AT %Q*: ARRAY[1..MAX(1, GVL_APP.nNUM_OF_SAFETY_ZONE_LEDS)] OF BOOL; 
 
     //Add specific motion safety application below
-    fbCaveFlashLED: FB_PulseGenerator;
+//    {attribute 'TcLinkTo' := '[1] := TIID^Device 2 (EtherCAT)^TA701 (iPOS8020 BX-CAT)^Transmit PDO 3 mapping parameters^Motion Error Register;
+//                              [2] := TIID^Device 2 (EtherCAT)^TA702 (iPOS8020 BX-CAT)^Transmit PDO 3 mapping parameters^Motion Error Register'}
+//    astTechnosoftMotionError AT %I*: ARRAY[1..GVL_APP.nNUM_OF_TECHNOSOFT] OF ST_TechnosoftMotionError;
 
-    //A safe output group is related to specific contactors QA60X..QA60X+N controlling (MX..MX+N/PX..PX+N)
-    //According to EPLAN (see Safety Output Zones)
-    astSafetyOutputGroups: ARRAY[1..GVL_APP.nNUM_OF_SAFETY_OUTPUT_GROUPS] OF ST_SafetyOutputGroups := [
-    (*SO1*) (nMotorAxisCount := 6, nPneumaticAxisCount := 0, anMotorAxisID := [1, 2, 3, 4]),
-    (*SO2*) (nMotorAxisCount := 1, nPneumaticAxisCount := 0, anMotorAxisID := [5]),
-    (*SO3*) (nMotorAxisCount := 0, nPneumaticAxisCount := 0),
-    (*SO4*) (nMotorAxisCount := 0, nPneumaticAxisCount := 2, anPneumaticAxisID := [5, 6])
-    ];
+//  //Technosoft drive index -> motor axis index
+//  astTechnosoftAxes: ARRAY[1..GVL_APP.nNUM_OF_TECHNOSOFT] OF ST_Technosoft := [
+//    (*TA701*) (nAxisID := 1),
+//    (*TA702*) (nAxisID := 2)
+//  ];
+
 END_VAR
+
 ]]></Declaration>
     <Implementation>
-      <ST><![CDATA[fbMotionSafety(
+      <ST><![CDATA[mInit();
+
+fbMotionSafety(
     bEnable := TRUE,
-    astSafetyOutputGroups :=  astSafetyOutputGroups,
+    astSafetyOutputGroups := astSafetyOutputGroups,
+    astTechnosoftAxes :=,
+    astTechnosoftMotionError :=,
+    abLED := abSafetyZoneLED,
     stSafety := stSafety,
-    bMCC_OK => bMCC_OK,
+    bWDOG_IPC_PNOZ_OK => bWDOG_IPC_PNOZ_OK,
     bMotionEnableAllowed => bMotionEnableAllowed,
     bMCCWatchdogFault => bMCCWatchdogFault);
 
+//Add specific motion safety application below, keep mWriteOutputs last
 
- //Add specific motion safety application below
-mInit(); //Placeholder, string name of diagnostic elements, specific for each instrument
-mSafetyZoneLED(); //Placeholder, LED specific to safety zone = E-Stop Loop
-mLocalMotionPermission(); //Placeholder, related to general pendant logic in local mode (OP-Stop, Jog Buttons etc.)
 
-fbMotionSafety.mWriteOutputs(stSafetyOut := stSafety.stOut);
+fbMotionSafety.mWriteOutputs(stSafetyOut := Motion_Safety.stSafety.stOut);
 ]]></ST>
     </Implementation>
     <Method Name="mInit" Id="{280b85c8-9dab-069e-37fb-2898aabfbce3}">
@@ -65,63 +80,9 @@ stSafety.stOut.astDiagnosticElement[E_DiagnosticElements.eIN7Degraded].sName := 
 stSafety.stOut.astDiagnosticElement[E_DiagnosticElements.eEnTimerPendant].sName := 'EnTimer Pendant';
 
 stSafety.stOut.astDiagnosticElement[E_DiagnosticElements.eOPEnable].sAlarmMsg := 'OP-Stop active';
-stSafety.stOut.astDiagnosticElement[E_DiagnosticElements.eEnTimerPendant].sAlarmMsg := 'OP-Stop timeout';
 *)
 
 bInit := FALSE;
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="mLocalMotionPermission" Id="{dac061d6-7611-0b60-26a1-6d091f2bdb9b}">
-      <Declaration><![CDATA[METHOD mLocalMotionPermission
-VAR
-    nGroup: UINT;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[//Default groups to global permission
-//FOR nGroup := 1 TO GVL_APP.nNUM_OF_SAFETY_OUTPUT_GROUPS DO
-//    astSafetyOutputGroups[nGroup].bEnableSO := bMotionEnableAllowed;
-//END_FOR
-
-
-////Note: This is just an example, here specific application code will be written to set the bEnableSO
-////for each output group
-////Application-specific permissions
-//astSafetyOutputGroups[1].bEnableSO :=
-//    bMotionEnableAllowed
-//    AND NOT stSafety.stIn.stMCCStatus.bRemote
-//    AND NOT stSafety.stIn.astDiagnosticElement[E_DiagnosticElements.eOPEnable].bSafe;
-
-//astSafetyOutputGroups[4].bEnableSO :=
-//    bMotionEnableAllowed
-//    AND NOT stSafety.stIn.stMCCStatus.bRemote
-//    AND NOT stSafety.stIn.astDiagnosticElement[E_DiagnosticElements.eOPEnable].bSafe;
-
-//Add other application-specific group conditions here
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="mSafetyZoneLED" Id="{d293da0b-0bcb-011e-006d-6ae3bcdda101}">
-      <Declaration><![CDATA[METHOD mSafetyZoneLED
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[(*
-IF NOT bMCC_OK THEN
-    fbCaveFlashLED(
-        bEnable := TRUE,
-        tFlashPeriod := T#1000MS,
-        tOffTime := T#100MS,
-        tOnTime := T#100MS,
-        nFlashCount := 3,
-        bOut => GVL_Safety.bCaveLED);
-ELSIF stSafety.stIn.stMCCStatus.bRemote THEN
-    GVL_Safety.bCaveLED := FALSE;
-ELSE
-    fbCaveFlashLED(bEnable := FALSE);
-    GVL_Safety.bCaveLED := TRUE;
-END_IF
-*)
 ]]></ST>
       </Implementation>
     </Method>
