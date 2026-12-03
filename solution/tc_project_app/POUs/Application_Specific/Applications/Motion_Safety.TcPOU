@@ -21,7 +21,7 @@ VAR
 
 //  {attribute 'TcLinkTo' := '[1] := <LED 1 output path>;
 //                            [2] := <LED 2 output path>'}
-    abSafetyZoneLED AT %Q*: ARRAY[1..MAX(1, GVL_APP.nNUM_OF_SAFETY_ZONE_LEDS)] OF BOOL; 
+    abSafetyZoneLED AT %Q*: ARRAY[1..MAX(1, GVL_APP.nNUM_OF_SAFETY_ZONE_LEDS)] OF BOOL;
 
     //Add specific motion safety application below
 //    {attribute 'TcLinkTo' := '[1] := TIID^Device 2 (EtherCAT)^TA701 (iPOS8020 BX-CAT)^Transmit PDO 3 mapping parameters^Motion Error Register;
