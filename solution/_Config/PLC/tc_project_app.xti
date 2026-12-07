@@ -1,7 +1,376 @@
 <?xml version="1.0"?>
 <TcSmItem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.beckhoff.com/schemas/2012/07/TcSmProject" TcSmVersion="1.0" TcVersion="3.1.4024.62" ClassName="CNestedPlcProjDef">
+	<DataTypes>
+		<DataType>
+			<Name GUID="{A41EDF70-1DB3-3C51-CB63-9A480BD5EFCF}" AutoDeleteType="true">ST_8Bit</Name>
+			<BitSize>8</BitSize>
+			<SubItem>
+				<Name>b0</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>0</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>b1</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>1</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>b2</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>2</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>b3</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>3</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>b4</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>4</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>b5</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>5</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>b6</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>6</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>b7</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>7</BitOffs>
+			</SubItem>
+		</DataType>
+		<DataType>
+			<Name GUID="{C034412D-EB19-D938-B5B0-0CA4DC66A3CC}" AutoDeleteType="true">ST_DiagnosticElementRawIn</Name>
+			<Comment><![CDATA[ Raw diagnostic bytes; preserves your existing high-byte-first order.]]></Comment>
+			<BitSize>16</BitSize>
+			<SubItem>
+				<Name>nHigh</Name>
+				<Type GUID="{A41EDF70-1DB3-3C51-CB63-9A480BD5EFCF}">ST_8Bit</Type>
+				<Comment><![CDATA[Diagnostic bits 8..15: pulse-test error and inputs 1..4.]]></Comment>
+				<BitSize>8</BitSize>
+				<BitOffs>0</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>nLow</Name>
+				<Type GUID="{A41EDF70-1DB3-3C51-CB63-9A480BD5EFCF}">ST_8Bit</Type>
+				<Comment><![CDATA[Diagnostic bits 0..7: element status and errors.]]></Comment>
+				<BitSize>8</BitSize>
+				<BitOffs>8</BitOffs>
+			</SubItem>
+		</DataType>
+		<DataType>
+			<Name GUID="{58B4AD71-7F16-AAFA-9B79-81A834D1D254}" AutoDeleteType="true">ST_ExpansionModuleRight</Name>
+			<BitSize>40</BitSize>
+			<SubItem>
+				<Name>nInput</Name>
+				<Type GUID="{A41EDF70-1DB3-3C51-CB63-9A480BD5EFCF}">ST_8Bit</Type>
+				<BitSize>8</BitSize>
+				<BitOffs>0</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>nOutput</Name>
+				<Type GUID="{A41EDF70-1DB3-3C51-CB63-9A480BD5EFCF}">ST_8Bit</Type>
+				<BitSize>8</BitSize>
+				<BitOffs>8</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>anLEDState</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000001}">BYTE</Type>
+				<ArrayInfo>
+					<LBound>1</LBound>
+					<Elements>3</Elements>
+				</ArrayInfo>
+				<BitSize>24</BitSize>
+				<BitOffs>16</BitOffs>
+			</SubItem>
+		</DataType>
+		<DataType>
+			<Name GUID="{9818AD4D-B9E4-9722-236D-94348946903F}" AutoDeleteType="true">ST_ExpansionModuleLeft</Name>
+			<BitSize>88</BitSize>
+			<SubItem>
+				<Name>anInput</Name>
+				<Type GUID="{A41EDF70-1DB3-3C51-CB63-9A480BD5EFCF}">ST_8Bit</Type>
+				<ArrayInfo>
+					<LBound>1</LBound>
+					<Elements>4</Elements>
+				</ArrayInfo>
+				<BitSize>32</BitSize>
+				<BitOffs>0</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>anOutput</Name>
+				<Type GUID="{A41EDF70-1DB3-3C51-CB63-9A480BD5EFCF}">ST_8Bit</Type>
+				<ArrayInfo>
+					<LBound>1</LBound>
+					<Elements>4</Elements>
+				</ArrayInfo>
+				<BitSize>32</BitSize>
+				<BitOffs>32</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>anLEDState</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000001}">BYTE</Type>
+				<ArrayInfo>
+					<LBound>1</LBound>
+					<Elements>3</Elements>
+				</ArrayInfo>
+				<BitSize>24</BitSize>
+				<BitOffs>64</BitOffs>
+			</SubItem>
+		</DataType>
+		<DataType>
+			<Name GUID="{72463847-9D58-2BA7-697B-08FA4F0D96EA}" AutoDeleteType="true">ST_PNOZEtherCATDiagIn</Name>
+			<BitSize>928</BitSize>
+			<SubItem>
+				<Name>astDiagnosticElementsIn</Name>
+				<Type GUID="{C034412D-EB19-D938-B5B0-0CA4DC66A3CC}">ST_DiagnosticElementRawIn</Type>
+				<ArrayInfo>
+					<LBound>1</LBound>
+					<Elements>32</Elements>
+				</ArrayInfo>
+				<Comment><![CDATA[Input bytes 00..63]]></Comment>
+				<BitSize>512</BitSize>
+				<BitOffs>0</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>anBaseModuleInput</Name>
+				<Type GUID="{A41EDF70-1DB3-3C51-CB63-9A480BD5EFCF}">ST_8Bit</Type>
+				<ArrayInfo>
+					<LBound>1</LBound>
+					<Elements>3</Elements>
+				</ArrayInfo>
+				<Comment><![CDATA[Input bytes 64..66]]></Comment>
+				<BitSize>24</BitSize>
+				<BitOffs>512</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>anBaseModuleOutput</Name>
+				<Type GUID="{A41EDF70-1DB3-3C51-CB63-9A480BD5EFCF}">ST_8Bit</Type>
+				<ArrayInfo>
+					<LBound>1</LBound>
+					<Elements>2</Elements>
+				</ArrayInfo>
+				<Comment><![CDATA[Input bytes 66..67]]></Comment>
+				<BitSize>16</BitSize>
+				<BitOffs>536</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>anBaseModuleLED</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000001}">BYTE</Type>
+				<ArrayInfo>
+					<LBound>1</LBound>
+					<Elements>3</Elements>
+				</ArrayInfo>
+				<Comment><![CDATA[Input bytes 68..69]]></Comment>
+				<BitSize>24</BitSize>
+				<BitOffs>552</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>anFieldbusModuleLED</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000001}">BYTE</Type>
+				<ArrayInfo>
+					<LBound>1</LBound>
+					<Elements>2</Elements>
+				</ArrayInfo>
+				<Comment><![CDATA[Input bytes 68..69]]></Comment>
+				<BitSize>16</BitSize>
+				<BitOffs>576</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>astExpansionModuleRight</Name>
+				<Type GUID="{58B4AD71-7F16-AAFA-9B79-81A834D1D254}">ST_ExpansionModuleRight</Type>
+				<ArrayInfo>
+					<LBound>1</LBound>
+					<Elements>4</Elements>
+				</ArrayInfo>
+				<Comment><![CDATA[Input bytes 70..90]]></Comment>
+				<BitSize>160</BitSize>
+				<BitOffs>592</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>astExpansionModuleLeft</Name>
+				<Type GUID="{9818AD4D-B9E4-9722-236D-94348946903F}">ST_ExpansionModuleLeft</Type>
+				<ArrayInfo>
+					<LBound>1</LBound>
+					<Elements>2</Elements>
+				</ArrayInfo>
+				<Comment><![CDATA[Input bytes 91..113]]></Comment>
+				<BitSize>176</BitSize>
+				<BitOffs>752</BitOffs>
+			</SubItem>
+		</DataType>
+		<DataType>
+			<Name GUID="{726E83BE-1D0D-7D8D-BE64-4D97CF97AC15}" AutoDeleteType="true">ST_PNOZEtherCATIn</Name>
+			<Comment><![CDATA[Raw PNOZ -> PLC TxPDO data.]]></Comment>
+			<BitSize>256</BitSize>
+			<SubItem>
+				<Name>nMCCStatus</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000004}">WORD</Type>
+				<Comment><![CDATA[Input bytes 00..01: common cabinet status.]]></Comment>
+				<BitSize>16</BitSize>
+				<BitOffs>0</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>nMCCAppSpecific</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000004}">WORD</Type>
+				<Comment><![CDATA[Input bytes 02..03: application-specific cabinet status.]]></Comment>
+				<BitSize>16</BitSize>
+				<BitOffs>16</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>anDigitalInputs</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000001}">BYTE</Type>
+				<ArrayInfo>
+					<LBound>1</LBound>
+					<Elements>4</Elements>
+				</ArrayInfo>
+				<Comment><![CDATA[Input bytes 04..07: digital input states.]]></Comment>
+				<BitSize>32</BitSize>
+				<BitOffs>32</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>anContactorGroups</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000001}">BYTE</Type>
+				<ArrayInfo>
+					<LBound>1</LBound>
+					<Elements>2</Elements>
+				</ArrayInfo>
+				<Comment><![CDATA[Input bytes 08..09: contactor group states]]></Comment>
+				<BitSize>16</BitSize>
+				<BitOffs>64</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>anSafeInputGroups</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000001}">BYTE</Type>
+				<ArrayInfo>
+					<LBound>1</LBound>
+					<Elements>6</Elements>
+				</ArrayInfo>
+				<Comment><![CDATA[Input bytes 10..15: safe input group states.]]></Comment>
+				<BitSize>48</BitSize>
+				<BitOffs>80</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>nLEDState</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000001}">BYTE</Type>
+				<Comment><![CDATA[Input byte 16: PNOZ controller LED states.]]></Comment>
+				<BitSize>8</BitSize>
+				<BitOffs>128</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>nTableNumber</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000001}">BYTE</Type>
+				<Comment><![CDATA[Input byte 17]]></Comment>
+				<BitSize>8</BitSize>
+				<BitOffs>136</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>nSegmentNumber</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000001}">BYTE</Type>
+				<Comment><![CDATA[Input byte 18]]></Comment>
+				<BitSize>8</BitSize>
+				<BitOffs>144</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>anSegmentByte</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000001}">BYTE</Type>
+				<ArrayInfo>
+					<LBound>1</LBound>
+					<Elements>13</Elements>
+				</ArrayInfo>
+				<Comment><![CDATA[Input byte 19..31]]></Comment>
+				<BitSize>104</BitSize>
+				<BitOffs>152</BitOffs>
+			</SubItem>
+		</DataType>
+		<DataType>
+			<Name GUID="{755E5A76-F569-BAC1-E1E5-80B674E0D8C0}" IecBaseType="true" AutoDeleteType="true">ARRAY [1..1] OF BOOL</Name>
+			<BitSize>8</BitSize>
+			<BaseType GUID="{18071995-0000-0000-0000-000000000030}">BOOL</BaseType>
+			<ArrayInfo>
+				<LBound>1</LBound>
+				<Elements>1</Elements>
+			</ArrayInfo>
+		</DataType>
+		<DataType>
+			<Name GUID="{5313D48F-3985-7EED-1054-B70504D0AEF0}" AutoDeleteType="true">ST_PNOZEtherCATOut</Name>
+			<Comment><![CDATA[Raw PLC -> PNOZ RxPDO layout.]]></Comment>
+			<BitSize>160</BitSize>
+			<SubItem>
+				<Name>nMCCStatus</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000004}">WORD</Type>
+				<Comment><![CDATA[Output bytes 00..01: common cabinet commands.]]></Comment>
+				<BitSize>16</BitSize>
+				<BitOffs>0</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>nMCCCustomStatus</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000004}">WORD</Type>
+				<Comment><![CDATA[Output bytes 02..03: application-specific commands.]]></Comment>
+				<BitSize>16</BitSize>
+				<BitOffs>16</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>anDigitalOutputs</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000001}">BYTE</Type>
+				<ArrayInfo>
+					<LBound>1</LBound>
+					<Elements>4</Elements>
+				</ArrayInfo>
+				<Comment><![CDATA[Output bytes 04..07: Currently unused]]></Comment>
+				<BitSize>32</BitSize>
+				<BitOffs>32</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>anSafeOutputGroups</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000001}">BYTE</Type>
+				<ArrayInfo>
+					<LBound>1</LBound>
+					<Elements>8</Elements>
+				</ArrayInfo>
+				<Comment><![CDATA[Output Byte 08..16: Currently unused]]></Comment>
+				<BitSize>64</BitSize>
+				<BitOffs>64</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>_NotUsed</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000001}">BYTE</Type>
+				<Comment><![CDATA[Input byte 17]]></Comment>
+				<BitSize>8</BitSize>
+				<BitOffs>128</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>nTableNumber</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000001}">BYTE</Type>
+				<Comment><![CDATA[Input byte 18]]></Comment>
+				<BitSize>8</BitSize>
+				<BitOffs>136</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>nSegmentNumber</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000001}">BYTE</Type>
+				<Comment><![CDATA[Input byte 19]]></Comment>
+				<BitSize>8</BitSize>
+				<BitOffs>144</BitOffs>
+			</SubItem>
+		</DataType>
+	</DataTypes>
 	<Project GUID="{FB261665-FD20-4BF2-97F8-2854C82B752D}" Name="tc_project_app" PrjFilePath="..\..\tc_project_app\tc_project_app.plcproj" TmcFilePath="..\..\tc_project_app\tc_project_app.tmc" ReloadTmc="true" AmsPort="852" FileArchiveSettings="#x000e" ClearInvalidPersist="true" SymbolicMapping="true">
-		<Instance Id="#x08502040" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="tc_project_app\tc_project_app.tmc" TmcHash="{C38143B7-B57C-03FF-2ED1-1847F1DEC6E1}">
+		<Instance Id="#x08502040" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="tc_project_app\tc_project_app.tmc" TmcHash="{DDDCE5F1-DB69-F4D2-1C04-6839B95F3931}">
 			<Name>tc_project_app Instance</Name>
 			<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 			<Vars VarGrpType="1">
@@ -26,6 +395,25 @@
 					<Comment><![CDATA[Raw value from analog air pressure sensor for pneumatic axes group 2]]></Comment>
 					<Type>INT</Type>
 				</Var>
+				<Var>
+					<Name>Motion_Safety.fbMotionSafety.stPNOZEtherCATDiagIn</Name>
+					<Comment><![CDATA[Raw EtherCAT Input of TxPDO_1]]></Comment>
+					<Type GUID="{72463847-9D58-2BA7-697B-08FA4F0D96EA}">ST_PNOZEtherCATDiagIn</Type>
+				</Var>
+				<Var>
+					<Name>Motion_Safety.fbMotionSafety.stPNOZEtherCATIn</Name>
+					<Comment><![CDATA[Raw EtherCAT input of TxPDO]]></Comment>
+					<Type GUID="{726E83BE-1D0D-7D8D-BE64-4D97CF97AC15}">ST_PNOZEtherCATIn</Type>
+				</Var>
+				<Var>
+					<Name>Motion_Safety.fbMotionSafety.bWcState</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>Motion_Safety.fbMotionSafety.nEtherCATState</Name>
+					<Comment><![CDATA[State of EtherCAT slave]]></Comment>
+					<Type>UINT</Type>
+				</Var>
 			</Vars>
 			<Vars VarGrpType="2" AreaNo="1">
 				<Name>PlcTask Outputs</Name>
@@ -45,6 +433,22 @@
 					<Comment><![CDATA[Variable to power the air pressure sensors in the pneuatmic box]]></Comment>
 					<Type>BOOL</Type>
 				</Var>
+				<Var>
+					<Name>Motion_Safety.abSafetyZoneLED</Name>
+					<Comment><![CDATA[  {attribute 'TcLinkTo' := '[1] := <LED 1 output path>;
+                            [2] := <LED 2 output path>'}]]></Comment>
+					<Type GUID="{755E5A76-F569-BAC1-E1E5-80B674E0D8C0}">ARRAY [1..1] OF BOOL</Type>
+				</Var>
+				<Var>
+					<Name>Motion_Safety.fbMotionSafety.stPNOZEtherCATOut</Name>
+					<Comment><![CDATA[Raw EtherCAT output of RxPDO]]></Comment>
+					<Type GUID="{5313D48F-3985-7EED-1054-B70504D0AEF0}">ST_PNOZEtherCATOut</Type>
+				</Var>
+				<Var>
+					<Name>Motion_Safety.fbMotionSafety.bSafetyAcknowledgeLED</Name>
+					<Comment><![CDATA[Cabinet status indicator]]></Comment>
+					<Type>BOOL</Type>
+				</Var>
 			</Vars>
 			<Contexts>
 				<Context>
@@ -62,4 +466,21 @@
 			</TaskPouOids>
 		</Instance>
 	</Project>
+	<Mappings>
+		<OwnerA Name="tc_project_app Instance">
+			<OwnerB Name="TIID^Device 2 (EtherCAT)^KF201 (EK1100)^KF207 (EL2014)">
+				<Link VarA="PlcTask Outputs^Motion_Safety.fbMotionSafety.bSafetyAcknowledgeLED" VarB="DIG Outputs^Channel 3^Output" AutoLink="true" Size="1"/>
+			</OwnerB>
+			<OwnerB Name="TIID^Device 2 (EtherCAT)^KF201 (EK1100)^KF208 (EL2014)">
+				<Link VarA="PlcTask Outputs^GVL_Safety.bCaveLED" VarB="DIG Outputs^Channel 3^Output" AutoLink="true" Size="1"/>
+			</OwnerB>
+			<OwnerB Name="TIID^Device 2 (EtherCAT)^KF509 (PNOZ m ES EtherCAT)">
+				<Link VarA="PlcTask Inputs^Motion_Safety.fbMotionSafety.bWcState" VarB="WcState^WcState" AutoLink="true" Size="1"/>
+				<Link VarA="PlcTask Inputs^Motion_Safety.fbMotionSafety.nEtherCATState" VarB="InfoData^State" AutoLink="true"/>
+				<Link VarA="PlcTask Inputs^Motion_Safety.fbMotionSafety.stPNOZEtherCATDiagIn" VarB="SmPdoVariables^PNOZ_m_ES_EtherCAT__2_2__SM_3^TxPDO_1" AutoLink="true" Size="904"/>
+				<Link VarA="PlcTask Inputs^Motion_Safety.fbMotionSafety.stPNOZEtherCATIn" VarB="SmPdoVariables^PNOZ_m_ES_EtherCAT__2_2__SM_3^TxPDO" AutoLink="true" Size="144"/>
+				<Link VarA="PlcTask Outputs^Motion_Safety.fbMotionSafety.stPNOZEtherCATOut" VarB="SmPdoVariables^PNOZ_m_ES_EtherCAT__2_2__SM_2^RxPDO" AutoLink="true" Size="128"/>
+			</OwnerB>
+		</OwnerA>
+	</Mappings>
 </TcSmItem>
