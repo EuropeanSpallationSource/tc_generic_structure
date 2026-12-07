@@ -18,6 +18,15 @@ which will reset the third digit to 0.
 The 3rd digit will be increased, when there is a pure bug fix.
 See v2.0.0 vs 2.0.1
 
+v2.10.1
+- Compatible with tc_mca_std_lib v2.10.2
+- New features:
+  - Axis_templatee update to have  new configuration variables.
+  - Add Custom Error Id DUT to solution tree.
+- Improvements:
+  - Slit multimaster FB.
+  - Position recovery code supports homing flag.
+  
 v2.10.0
 - Compatible with tc_mca_std_lib v2.10.0
 - New features:
