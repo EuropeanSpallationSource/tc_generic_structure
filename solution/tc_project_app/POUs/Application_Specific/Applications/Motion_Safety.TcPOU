@@ -10,13 +10,13 @@ VAR
     bMCCWatchdogFault: BOOL;
     bInit: BOOL := TRUE;
 
-    //A safe output group is related to specific contactors QA60X..QA60X+N controlling (MX..MX+N/PX..PX+N), according to EPLAN (see Safety Output Zones)
+     //A safe output group is related to specific contactors QA60X..QA60X+N controlling (MX..MX+N/PX..PX+N), according to EPLAN (see Safety Output Zones)
     //Configurable, map contactor groups to specific axis index
     astSafetyOutputGroups: ARRAY[1..GVL_APP.nNUM_OF_SAFETY_OUTPUT_GROUPS] OF ST_SafetyOutputGroups := [
-    (*SO1*) (nMotorAxisCount := 5, nPneumaticAxisCount := 0, anMotorAxisID := [3, 4, 5, 6, 8]), //Safe output group 1, controls contactors QA601/602 (M3..M6, M8)
-    (*SO2*) (nMotorAxisCount := 6, nPneumaticAxisCount := 0, anMotorAxisID := [7, 10, 11, 12, 13, 14]), //Safe output group 2, controls contactor QA603/604 (M7, M10..M14)
-    (*SO3*) (nMotorAxisCount := 1, nPneumaticAxisCount := 0, anMotorAxisID := [9]), //Safe output group 3, controls contactors QA605/606 (M9)
-    (*SO4*) (nMotorAxisCount := 0, nPneumaticAxisCount := 0)
+        (*SO1*) (nMotorAxisCount := 0, nPneumaticAxisCount := 0 (*, anMotorAxisID := []*)), //Safe output group 1, controls contactors QA60X..QA60X+N (MX..MX+N/PX..PX+N)
+        (*SO2*) (nMotorAxisCount := 0, nPneumaticAxisCount := 0 (*, anMotorAxisID := []*)), //Safe output group 2, controls contactors QA60X..QA60X+N (MX..MX+N/PX..PX+N)
+        (*SO3*) (nMotorAxisCount := 0, nPneumaticAxisCount := 0 (*, anMotorAxisID := []*)), //Safe output group 3, controls contactors QA60X..QA60X+N (MX..MX+N/PX..PX+N)
+        (*SO4*) (nMotorAxisCount := 0, nPneumaticAxisCount := 0 (*, anMotorAxisID := []*))  //Safe output group 4, controls contactors QA60X..QA60X+N (MX..MX+N/PX..PX+N)
     ];
 
 //  {attribute 'TcLinkTo' := '[1] := <LED 1 output path>;
