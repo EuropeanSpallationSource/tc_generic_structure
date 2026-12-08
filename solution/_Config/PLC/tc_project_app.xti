@@ -407,11 +407,12 @@
 				</Var>
 				<Var>
 					<Name>Motion_Safety.fbMotionSafety.bWcState</Name>
+					<Comment><![CDATA[FALSE = Valid real-time communication in the last cycle, TRUE = Invalid real-time communication]]></Comment>
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
 					<Name>Motion_Safety.fbMotionSafety.nEtherCATState</Name>
-					<Comment><![CDATA[State of EtherCAT slave]]></Comment>
+					<Comment><![CDATA[State of EtherCAT slave, 8 = Slave in ‘OP’ state]]></Comment>
 					<Type>UINT</Type>
 				</Var>
 			</Vars>
