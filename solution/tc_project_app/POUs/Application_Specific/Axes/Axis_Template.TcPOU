@@ -30,6 +30,7 @@ IF _TaskInfo[fbGetCurTaskIndex.index].FirstCycle THEN
     GVL.astAxes[cAXIS_ID].stConfig.bEnableStopWithAnyLimitSwitch := TRUE;
     GVL.astAxes[cAXIS_ID].stConfig.bAutoEnable := FALSE;
     GVL.astAxes[cAXIS_ID].stConfig.bAutoDisable := FALSE;
+    GVL.astAxes[cAXIS_ID].stConfig.tSafetyStopTime := T#150MS;
 
     //Brake and Airpads
     GVL.astAxes[cAXIS_ID].stConfig.stAirpadBrake.bExternalBrakeConnected := FALSE; //External brake meaning we need to control the brake with an ouput and is not controlled through the driver.
